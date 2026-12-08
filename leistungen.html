@@ -109,6 +109,36 @@ header .ia-site-nav>a{display:inline-flex!important;flex:0 0 auto!important;alig
 .ia-pricing-cta{margin-top:27px}
 @media(max-width:900px){.ia-pricing-process{grid-template-columns:1fr}.ia-pricing-step{padding:21px}}
 </style>
+
+<style id="ia-project-configurator-style">
+.ia-configurator{padding:70px 7%;background:radial-gradient(ellipse at 15% 0%,rgba(23,155,190,.13),transparent 38%),linear-gradient(180deg,#071321,#0a1b2b);border-top:1px solid rgba(66,216,237,.18)}
+.ia-configurator-inner{max-width:980px;margin:0 auto}
+.ia-configurator-head{text-align:center;max-width:790px;margin:0 auto 34px}
+.ia-configurator-head .ia-eyebrow{color:#42d8ed;font-size:11px;font-weight:700;letter-spacing:2.4px;margin-bottom:12px}
+.ia-configurator-head h2{color:#f4f8fc;font:800 clamp(28px,3.8vw,42px)/1.18 Manrope,sans-serif;margin:0 0 12px}
+.ia-configurator-head p{color:#b6c7d6;font-size:14px;line-height:1.8}
+.ia-configurator-form{display:grid;gap:17px}
+.ia-config-block{min-width:0;margin:0;padding:24px;border:1px solid rgba(66,216,237,.25);border-radius:12px;background:linear-gradient(145deg,#11283c,#0b1c2c)}
+.ia-config-block legend,.ia-config-label{display:block;padding:0;color:#f4f8fc;font:700 18px Manrope,sans-serif}
+.ia-config-block legend span,.ia-config-label span{color:#42d8ed;margin-right:9px;font-size:12px}
+.ia-config-hint{margin:8px 0 16px;color:#9fb3c4;font-size:12px;line-height:1.6}
+.ia-config-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ia-config-options label{display:flex;align-items:center;gap:10px;min-height:46px;padding:11px 13px;border:1px solid #34536a;border-radius:7px;background:#071321;color:#dce8f1;font-size:13px;cursor:pointer}
+.ia-config-options label:has(input:checked){border-color:#42d8ed;background:rgba(66,216,237,.09)}
+.ia-config-options input{width:16px;height:16px;flex:0 0 auto;accent-color:#42d8ed}
+.ia-config-budget{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ia-config-block textarea{display:block;width:100%;box-sizing:border-box;min-height:130px;padding:14px;border:1px solid #34536a;border-radius:7px;background:#071321;color:#f4f8fc;font:14px/1.6 Arial,sans-serif;resize:vertical}
+.ia-config-block textarea:focus{outline:2px solid rgba(66,216,237,.35);border-color:#42d8ed}
+.ia-config-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ia-config-actions button,.ia-config-result button{cursor:pointer}
+.ia-config-reset{padding:12px 15px;border:1px solid #456176;border-radius:6px;background:transparent;color:#c5d3df;font-size:12px}
+.ia-config-result{padding:24px;border:1px solid #42d8ed;border-radius:12px;background:#0c2034}
+.ia-config-result h3{margin:0 0 8px;color:#f4f8fc;font:700 20px Manrope,sans-serif}
+.ia-config-result>p{color:#b6c7d6;font-size:13px;line-height:1.7}
+.ia-config-result pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border-radius:7px;background:#071321;color:#dce8f1;font:13px/1.7 Arial,sans-serif}
+.ia-config-result .ia-config-local-note{margin-top:16px;padding-top:13px;border-top:1px solid rgba(66,216,237,.2);color:#9fb3c4;font-size:11px}
+@media(max-width:700px){.ia-configurator{padding:48px 6%}.ia-config-block{padding:19px}.ia-config-options,.ia-config-budget{grid-template-columns:1fr}.ia-config-actions{align-items:stretch;flex-direction:column}.ia-config-actions button{width:100%}}
+</style>
 </head><body>
 <header>
 <a href="index.html" class="logo" style="display:flex;flex-direction:row;align-items:center;gap:12px;height:48px;width:auto;" aria-label="INDUSTRYAI Startseite"><img src="assets/industryai-logo-transparent-web%20(1).png?v=20261124-6" alt="INDUSTRYAI – Industrial Intelligence & Automation" style="display:block;width:250px;max-width:min(250px,48vw);height:auto;"></a>
@@ -146,6 +176,79 @@ header .ia-site-nav>a{display:inline-flex!important;flex:0 0 auto!important;alig
   </div>
 </section>
 
+<section class="ia-configurator" id="projekt-konfigurator">
+  <div class="ia-configurator-inner">
+    <div class="ia-configurator-head">
+      <div class="ia-eyebrow">IHR PROJEKT · IHRE VORSTELLUNGEN</div>
+      <h2>Stellen Sie Ihr Projekt zusammen.</h2>
+      <p>Wählen Sie aus, was Sie planen. Ihr Budget und Ihre Wünsche helfen uns, einen passenden ersten Lösungsansatz vorzubereiten.</p>
+    </div>
+    <form id="ia-project-configurator" class="ia-configurator-form">
+      <fieldset class="ia-config-block">
+        <legend><span>01</span> Welche Leistung benötigen Sie?</legend>
+        <p class="ia-config-hint">Mehrfachauswahl möglich.</p>
+        <div class="ia-config-options">
+          <label><input type="checkbox" name="service" value="Website & Webentwicklung"><span>Website & Webentwicklung</span></label>
+          <label><input type="checkbox" name="service" value="Individuelle App"><span>Individuelle App</span></label>
+          <label><input type="checkbox" name="service" value="Recruiting & Mitarbeitergewinnung"><span>Recruiting & Mitarbeitergewinnung</span></label>
+          <label><input type="checkbox" name="service" value="Automatisierung & KI"><span>Automatisierung & KI</span></label>
+          <label><input type="checkbox" name="service" value="Individuelle Sonderlösung"><span>Individuelle Sonderlösung</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="ia-config-block">
+        <legend><span>02</span> Welches Budget haben Sie vorgesehen?</legend>
+        <p class="ia-config-hint">Eine erste Orientierung – der endgültige Preis wird gemeinsam abgestimmt.</p>
+        <div class="ia-config-options ia-config-budget">
+          <label><input type="radio" name="budget" value="Unter 300 €"><span>Unter 300 €</span></label>
+          <label><input type="radio" name="budget" value="300–500 €"><span>300–500 €</span></label>
+          <label><input type="radio" name="budget" value="500–1.000 €"><span>500–1.000 €</span></label>
+          <label><input type="radio" name="budget" value="1.000–2.500 €"><span>1.000–2.500 €</span></label>
+          <label><input type="radio" name="budget" value="Über 2.500 €"><span>Über 2.500 €</span></label>
+          <label><input type="radio" name="budget" value="Noch nicht festgelegt"><span>Noch nicht festgelegt</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="ia-config-block">
+        <legend><span>03</span> Welche zusätzlichen Funktionen wünschen Sie?</legend>
+        <p class="ia-config-hint">Wählen Sie alle Punkte aus, die für Ihr Vorhaben interessant sind.</p>
+        <div class="ia-config-options">
+          <label><input type="checkbox" name="feature" value="Online-Buchung"><span>Online-Buchung</span></label>
+          <label><input type="checkbox" name="feature" value="Kundenbereich"><span>Kundenbereich</span></label>
+          <label><input type="checkbox" name="feature" value="Mitarbeiterbereich"><span>Mitarbeiterbereich</span></label>
+          <label><input type="checkbox" name="feature" value="Kontakt- und Anfrageformulare"><span>Kontakt- und Anfrageformulare</span></label>
+          <label><input type="checkbox" name="feature" value="Datenbank und Verwaltung"><span>Datenbank und Verwaltung</span></label>
+          <label><input type="checkbox" name="feature" value="KI-Funktionen und Automatisierung"><span>KI-Funktionen und Automatisierung</span></label>
+          <label><input type="checkbox" name="feature" value="Individuelle Funktionen"><span>Individuelle Funktionen</span></label>
+        </div>
+      </fieldset>
+      <div class="ia-config-block">
+        <label class="ia-config-label" for="ia-project-description"><span>04</span> Beschreiben Sie Ihre Vorstellungen</label>
+        <p class="ia-config-hint">Was soll entstehen? Welche Abläufe oder Probleme möchten Sie verbessern?</p>
+        <textarea id="ia-project-description" name="description" rows="5" maxlength="4000" placeholder="Beschreiben Sie hier Ihr Projekt und Ihre wichtigsten Wünsche …"></textarea>
+      </div>
+      <fieldset class="ia-config-block">
+        <legend><span>05</span> Wann soll das Projekt starten?</legend>
+        <div class="ia-config-options ia-config-budget">
+          <label><input type="radio" name="start" value="So bald wie möglich"><span>So bald wie möglich</span></label>
+          <label><input type="radio" name="start" value="Innerhalb der nächsten 1–3 Monate"><span>Innerhalb der nächsten 1–3 Monate</span></label>
+          <label><input type="radio" name="start" value="Später"><span>Später</span></label>
+          <label><input type="radio" name="start" value="Noch offen"><span>Noch offen</span></label>
+        </div>
+      </fieldset>
+      <div class="ia-config-actions">
+        <button type="submit" class="ia-button-primary">Projektübersicht erstellen ↗</button>
+        <button type="reset" class="ia-config-reset">Eingaben zurücksetzen</button>
+      </div>
+      <div class="ia-config-result" id="ia-config-result" hidden aria-live="polite">
+        <h3>Ihre bisherige Projektübersicht</h3>
+        <p>Prüfen Sie Ihre Angaben. Sie können die Zusammenfassung kopieren und später für Ihre Anfrage verwenden.</p>
+        <pre id="ia-config-summary"></pre>
+        <button type="button" class="ia-button-primary" id="ia-config-copy">Zusammenfassung kopieren</button>
+        <p class="ia-config-local-note">Wichtiger Hinweis: Diese Funktion erstellt die Übersicht nur in Ihrem Browser. Ihre Angaben werden derzeit nicht an INDUSTRYAI übertragen oder gespeichert. Der Anfrageversand wird zu einem späteren Zeitpunkt ergänzt.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
 <section class="ia-services-page">
 <div class="ia-services-page-inner">
 <div class="ia-services-page-head"><div class="ia-eyebrow">INDUSTRY INTELLIGENCE</div><h2>Technologie, die Unternehmen weiterbringt.</h2><p>Wir verbinden Webentwicklung, App-Lösungen, Recruiting und intelligente Automatisierung. Dabei stehen Ihre Ziele, Ihre Zielgruppen und die konkreten Anforderungen Ihres Unternehmens im Mittelpunkt.</p><div class="ia-eyebrow" style="margin-top:28px">UNSER LEISTUNGSANGEBOT</div><h2>Drei Leistungsbereiche. Viele Möglichkeiten.</h2><p>Von Websites und Webanwendungen über Mitarbeitergewinnung bis zu individuellen Apps und digitalen Automatisierungen – wir entwickeln passende Lösungen für Ihre Anforderungen.</p></div>
@@ -164,4 +267,43 @@ header .ia-site-nav>a{display:inline-flex!important;flex:0 0 auto!important;alig
   <div class="ia-footer-links"><a href="leistungen.html">Leistungen</a><a href="musterprojekte.html">Musterprojekte</a><a href="ratgeber.html">Ratgeber</a><a href="recruiting-check.html">Recruiting-Check</a><a href="ueber-uns.html">Über uns</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="kontakt.html">Kontakt</a></div>
 </footer>
 
+
+<script id="ia-project-configurator-script">
+(function(){
+  const form=document.getElementById("ia-project-configurator");
+  if(!form)return;
+  const result=document.getElementById("ia-config-result");
+  const summary=document.getElementById("ia-config-summary");
+  const copy=document.getElementById("ia-config-copy");
+  const values=(name)=>Array.from(form.querySelectorAll('input[name="'+name+'"]:checked')).map(el=>el.value);
+  const one=(name)=>{const el=form.querySelector('input[name="'+name+'"]:checked');return el?el.value:"Nicht angegeben";};
+  form.addEventListener("submit",function(event){
+    event.preventDefault();
+    const lines=[
+      "INDUSTRYAI – Projektübersicht",
+      "",
+      "Gewünschte Leistungen: "+(values("service").join(", ")||"Nicht angegeben"),
+      "Budgetrahmen: "+one("budget"),
+      "Zusätzliche Funktionen: "+(values("feature").join(", ")||"Nicht angegeben"),
+      "Projektbeschreibung: "+(document.getElementById("ia-project-description").value.trim()||"Keine Beschreibung angegeben"),
+      "Gewünschter Start: "+one("start"),
+      "",
+      "Hinweis: Diese Übersicht wurde lokal im Browser erstellt. Es wurde keine Anfrage übermittelt."
+    ];
+    summary.textContent=lines.join("\n");
+    result.hidden=false;
+    result.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  form.addEventListener("reset",function(){result.hidden=true;summary.textContent="";});
+  copy.addEventListener("click",async function(){
+    try{
+      await navigator.clipboard.writeText(summary.textContent);
+      copy.textContent="Kopiert ✓";
+      setTimeout(()=>{copy.textContent="Zusammenfassung kopieren";},1800);
+    }catch(error){
+      copy.textContent="Kopieren nicht möglich – bitte Text markieren";
+    }
+  });
+})();
+</script>
 </body></html>
