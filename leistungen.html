@@ -95,6 +95,20 @@ header .ia-site-nav::-webkit-scrollbar{display:none!important}
 header .ia-site-nav>a{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;min-height:36px!important;padding:7px 10px!important;margin:0!important;font-size:12px!important;line-height:1.15!important;letter-spacing:0!important;border-radius:6px!important}
 @media(max-width:900px){header{flex-wrap:wrap!important;justify-content:center!important}header .ia-site-nav{flex:1 1 100%!important;justify-content:center!important;gap:5px!important}header .ia-site-nav>a{font-size:10px!important;padding:6px 8px!important}}
 </style>
+
+<style id="ia-individual-pricing">
+.ia-pricing-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.ia-pricing-step{display:flex;gap:15px;align-items:flex-start;padding:24px 21px;border:1px solid rgba(66,216,237,.3);border-radius:12px;background:linear-gradient(145deg,#11283c,#0b1c2c)}
+.ia-pricing-number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #42d8ed;border-radius:50%;color:#42d8ed;font:800 13px Manrope,sans-serif}
+.ia-pricing-step h3{margin:2px 0 9px;color:#f4f8fc;font:700 17px Manrope,sans-serif}
+.ia-pricing-step p{margin:0;color:#b6c7d6;font-size:13px;line-height:1.75}
+.ia-pricing-promise{display:flex;align-items:flex-start;gap:14px;max-width:850px;margin:24px auto 0;padding:19px 22px;border:1px solid rgba(66,216,237,.24);border-radius:10px;background:rgba(66,216,237,.06)}
+.ia-pricing-promise-mark{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#42d8ed;color:#071321;font-weight:900}
+.ia-pricing-promise strong{color:#f4f8fc;font-size:14px}
+.ia-pricing-promise p{margin:5px 0 0;color:#b6c7d6;font-size:12px;line-height:1.7}
+.ia-pricing-cta{margin-top:27px}
+@media(max-width:900px){.ia-pricing-process{grid-template-columns:1fr}.ia-pricing-step{padding:21px}}
+</style>
 </head><body>
 <header>
 <a href="index.html" class="logo" style="display:flex;flex-direction:row;align-items:center;gap:12px;height:48px;width:auto;" aria-label="INDUSTRYAI Startseite"><img src="assets/industryai-logo-transparent-web%20(1).png?v=20261124-6" alt="INDUSTRYAI – Industrial Intelligence & Automation" style="display:block;width:250px;max-width:min(250px,48vw);height:auto;"></a>
@@ -106,31 +120,29 @@ header .ia-site-nav>a{display:inline-flex!important;flex:0 0 auto!important;alig
 <section class="ia-packages" id="preise">
   <div class="ia-packages-inner">
     <div class="ia-packages-head">
-      <div class="ia-eyebrow">UNVERBINDLICHE PREISORIENTIERUNG</div>
-      <h2>Individuelle Lösungen. Individuelle Angebote.</h2>
-      <p>Die folgenden Preisbereiche geben eine erste Orientierung für ausgewählte Leistungen. Webentwicklung, individuelle Apps, Recruiting und Automatisierungen werden passend zu Ihren Anforderungen geplant und angeboten.</p>
+      <div class="ia-eyebrow">TRANSPARENTE & INDIVIDUELLE PREISGESTALTUNG</div>
+      <h2>Sie bestimmen den Rahmen. Wir entwickeln die passende Lösung.</h2>
+      <p>Jedes Unternehmen und jedes Projekt ist anders. Deshalb arbeiten wir nicht mit starren Paketpreisen, sondern stimmen Leistungsumfang und Budget gemeinsam mit Ihnen ab.</p>
     </div>
-    <div class="ia-package-grid">
-      <article class="ia-package">
-        <div class="ia-package-kicker">01 / WEBSITE & DIGITALE SICHTBARKEIT</div>
-        <h3>Websites & Online-Auftritt</h3>
-        <div class="ia-package-price">ab ca. 300 €</div>
-        <p class="ia-package-desc">Für Konzeption, Erstellung und Optimierung moderner Unternehmenswebsites sowie die Weiterentwicklung Ihres digitalen Auftritts.</p>
+    <div class="ia-pricing-process">
+      <article class="ia-pricing-step">
+        <span class="ia-pricing-number">01</span>
+        <div><h3>Ihre Wünsche & Ihr Budget</h3><p>Sie erzählen uns, was Sie umsetzen möchten, welche Funktionen Sie benötigen und welchen Budgetrahmen Sie sich vorstellen. Sie können Ihr verfügbares Budget von Anfang an offen nennen.</p></div>
       </article>
-      <article class="ia-package">
-        <div class="ia-package-kicker">02 / RECRUITING & PERSONALGEWINNUNG</div>
-        <h3>Recruiting & Employer Branding</h3>
-        <div class="ia-package-price">ab ca. 150 €</div>
-        <p class="ia-package-desc">Für Recruiting-Auftritte, Karriere- und Bewerbungsseiten, Stellenanzeigen und eine überzeugende digitale Arbeitgeberpräsentation.</p>
+      <article class="ia-pricing-step">
+        <span class="ia-pricing-number">02</span>
+        <div><h3>Gemeinsam die Lösung planen</h3><p>Wir besprechen Ihre Vorstellungen, priorisieren die gewünschten Leistungen und entwickeln einen passenden Lösungsansatz. Dabei berücksichtigen wir, was innerhalb Ihres Budgetrahmens sinnvoll umsetzbar ist.</p></div>
       </article>
-      <article class="ia-package ia-package-featured">
-        <div class="ia-package-kicker">03 / APPS & WEBANWENDUNGEN</div>
-        <h3>Individuelle Apps & Anwendungen</h3>
-        <div class="ia-package-price">ab ca. 400 €</div>
-        <p class="ia-package-desc">Für interne Mitarbeiter-Apps, externe Kunden-Apps und individuelle Webanwendungen – abgestimmt auf Ihre Abläufe und Zielgruppen.</p>
+      <article class="ia-pricing-step">
+        <span class="ia-pricing-number">03</span>
+        <div><h3>Transparentes Angebot vor Beginn</h3><p>Auf Basis der gemeinsamen Abstimmung erhalten Sie ein individuelles Angebot mit dem vereinbarten Leistungsumfang und Preis. Erst wenn alles für Sie passt und Sie den Auftrag freigeben, beginnt die Umsetzung.</p></div>
       </article>
     </div>
-    <p class="ia-package-note">Die genannten Einstiegspreise sind unverbindliche Richtwerte für einfache, klar abgegrenzte Projekte und keine Pauschalpreise für jeden Leistungsumfang. Der tatsächliche Preis richtet sich nach Anforderungen, Funktionen, Inhalten und technischem Aufwand. Vor Beginn stimmen wir den Umfang transparent mit Ihnen ab und erstellen ein individuelles Angebot. Umfangreichere Projekte, Zusatzfunktionen, laufende Betreuung, Hosting, externe Lizenzen und Drittanbietergebühren können zusätzliche Kosten verursachen.</p>
+    <div class="ia-pricing-promise">
+      <span class="ia-pricing-promise-mark">✓</span>
+      <div><strong>Keine Überraschungen bei den Kosten.</strong><p>Wir besprechen Preis und Umfang vor Auftragsbeginn transparent mit Ihnen. Sie entscheiden, welche Leistungen beauftragt werden.</p></div>
+    </div>
+    <div class="ia-services-contact ia-pricing-cta"><p>Sie haben eine Idee, konkrete Anforderungen oder zunächst nur einen Budgetrahmen? Sprechen wir darüber.</p><a class="ia-button-primary" href="kontakt.html">Projekt unverbindlich besprechen ↗</a></div>
   </div>
 </section>
 
