@@ -75,6 +75,25 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 
 
 
+.campus-promo-logo {
+  position:fixed;
+  z-index:9;
+  left:calc(50% + 12px);
+  top:23.2%;
+  transform:translateX(-50%);
+  width:clamp(150px,15vw,205px);
+  height:auto;
+  object-fit:contain;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 9px rgba(0,0,0,.7));
+}
+@media(max-width:700px) {
+  .campus-promo-logo {
+    top:35%;
+    width:clamp(145px,44vw,205px);
+  }
+}
+
 /* INDUSTRY AI – Campus-Promofilm im zentralen Hauptgebäude */
 .campus-promo {
   position: fixed;
@@ -122,6 +141,7 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 </head>
 <body>
 <main id="wrap" aria-label="INDUSTRY AI Campus – fünf interaktive Bereiche">
+ <img class="campus-promo-logo" src="assets/industryai-logo-transparent-web%20(1).png" alt="INDUSTRY AI – Industrial Intelligence & Automation">
 
  <section class="campus-promo" aria-label="INDUSTRY AI Unternehmensvideo">
   <video controls muted playsinline preload="metadata">
