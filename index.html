@@ -138,6 +138,70 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
   border-left:12px solid #fff;
 }
 .campus-promo.is-playing .campus-play-button {display:none}
+.campus-fullscreen-button {
+  position:absolute;
+  z-index:3;
+  top:10px;
+  left:10px;
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:1px solid rgba(103,232,249,.7);
+  border-radius:50%;
+  color:#fff;
+  background:rgba(2,12,24,.82);
+  font-size:21px;
+  line-height:1;
+  cursor:pointer;
+}
+.campus-fullscreen-button:focus-visible {outline:2px solid #67e8f9;outline-offset:2px}
+.campus-promo:fullscreen {
+  position:fixed;
+  inset:0;
+  left:0;
+  top:0;
+  width:100vw;
+  max-width:none;
+  height:100vh;
+  transform:none;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(16px,4vw,48px);
+  border:0;
+  border-radius:0;
+  background:#020812;
+}
+.campus-promo:fullscreen video {
+  width:min(100%,1200px);
+  max-height:80vh;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  margin:0 auto;
+}
+.campus-promo:fullscreen .campus-promo-label {font-size:clamp(12px,2vw,20px)}
+.campus-promo:-webkit-full-screen {
+  position:fixed;
+  inset:0;
+  left:0;
+  top:0;
+  width:100vw;
+  max-width:none;
+  height:100vh;
+  transform:none;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(16px,4vw,48px);
+  border:0;
+  border-radius:0;
+  background:#020812;
+}
+.campus-promo:-webkit-full-screen video {width:min(100%,1200px);max-height:80vh;aspect-ratio:16/9;object-fit:contain;margin:0 auto}
 .campus-sound-button {
   position:absolute;
   z-index:3;
@@ -190,6 +254,13 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
     border-bottom-width:5px;
     border-left-width:8px;
   }
+  .campus-fullscreen-button {
+    top:5px;
+    left:5px;
+    width:19px;
+    height:19px;
+    font-size:14px;
+  }
   .campus-sound-button {
     top:5px;
     right:5px;
@@ -220,6 +291,7 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
    Dein Browser unterstützt die Videowiedergabe nicht.
   </video>
   <button class="campus-play-button" id="campusPlayButton" type="button" aria-label="Video abspielen"><span aria-hidden="true"></span></button>
+  <button class="campus-fullscreen-button" id="campusFullscreenButton" type="button" aria-label="Video vergrößern" title="Video vergrößern">⛶</button>
   <button class="campus-sound-button" id="campusSoundButton" type="button" aria-label="Ton einschalten" aria-pressed="false">🔇</button>
   <div class="campus-promo-label">INDUSTRY AI · Digitale Zukunft gestalten</div>
  </section>
@@ -382,6 +454,21 @@ if(promo&&promoVideo&&playButton){
  promoVideo.addEventListener("play",function(){promo.classList.add("is-playing")});
  promoVideo.addEventListener("pause",function(){promo.classList.remove("is-playing")});
  promoVideo.addEventListener("ended",function(){promo.classList.remove("is-playing")});
+ var fullscreenButton=document.getElementById("campusFullscreenButton");
+ if(fullscreenButton){
+  fullscreenButton.addEventListener("click",function(){
+   if(promo.requestFullscreen){
+    var result=promo.requestFullscreen();
+    if(result&&typeof result.catch==="function")result.catch(function(){
+     if(promoVideo.webkitEnterFullscreen)promoVideo.webkitEnterFullscreen();
+    });
+   }else if(promo.webkitRequestFullscreen){
+    promo.webkitRequestFullscreen();
+   }else if(promoVideo.webkitEnterFullscreen){
+    promoVideo.webkitEnterFullscreen();
+   }
+  });
+ }
  var soundButton=document.getElementById("campusSoundButton");
  if(soundButton){
   soundButton.addEventListener("click",function(){
