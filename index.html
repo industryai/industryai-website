@@ -138,6 +138,25 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
   border-left:12px solid #fff;
 }
 .campus-promo.is-playing .campus-play-button {display:none}
+.campus-sound-button {
+  position:absolute;
+  z-index:3;
+  top:10px;
+  right:10px;
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:1px solid rgba(103,232,249,.7);
+  border-radius:50%;
+  color:#fff;
+  background:rgba(2,12,24,.82);
+  font-size:15px;
+  line-height:1;
+  cursor:pointer;
+}
+.campus-sound-button:focus-visible {outline:2px solid #67e8f9;outline-offset:2px}
 
 .campus-promo-label {
   padding:7px 5px 2px;
@@ -171,6 +190,13 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
     border-bottom-width:5px;
     border-left-width:8px;
   }
+  .campus-sound-button {
+    top:5px;
+    right:5px;
+    width:19px;
+    height:19px;
+    font-size:10px;
+  }
   .campus-promo-label {
     font-size:7px;
     line-height:1.2;
@@ -194,6 +220,7 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
    Dein Browser unterstützt die Videowiedergabe nicht.
   </video>
   <button class="campus-play-button" id="campusPlayButton" type="button" aria-label="Video abspielen"><span aria-hidden="true"></span></button>
+  <button class="campus-sound-button" id="campusSoundButton" type="button" aria-label="Ton einschalten" aria-pressed="false">🔇</button>
   <div class="campus-promo-label">INDUSTRY AI · Digitale Zukunft gestalten</div>
  </section>
  <div id="stage">
@@ -355,6 +382,16 @@ if(promo&&promoVideo&&playButton){
  promoVideo.addEventListener("play",function(){promo.classList.add("is-playing")});
  promoVideo.addEventListener("pause",function(){promo.classList.remove("is-playing")});
  promoVideo.addEventListener("ended",function(){promo.classList.remove("is-playing")});
+ var soundButton=document.getElementById("campusSoundButton");
+ if(soundButton){
+  soundButton.addEventListener("click",function(){
+   promoVideo.muted=!promoVideo.muted;
+   if(!promoVideo.muted)promoVideo.volume=1;
+   soundButton.textContent=promoVideo.muted?"🔇":"🔊";
+   soundButton.setAttribute("aria-label",promoVideo.muted?"Ton einschalten":"Ton ausschalten");
+   soundButton.setAttribute("aria-pressed",String(!promoVideo.muted));
+  });
+ }
 }
 var im=document.getElementById("img"),load=document.getElementById("load");
 function ready(){im.style.opacity=1;load.style.opacity=0;setTimeout(function(){load.style.display="none"},900)}
