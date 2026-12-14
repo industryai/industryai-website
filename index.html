@@ -114,6 +114,31 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
   border-radius:9px;
   background:#020812;
 }
+.campus-play-button {
+  position:absolute;
+  left:50%;
+  top:calc(50% - 13px);
+  transform:translate(-50%,-50%);
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:50%;
+  background:rgba(2,12,24,.76);
+  box-shadow:0 0 16px rgba(34,211,238,.35);
+  cursor:pointer;
+  z-index:2;
+}
+.campus-play-button span {
+  width:0;height:0;margin-left:4px;
+  border-top:8px solid transparent;
+  border-bottom:8px solid transparent;
+  border-left:12px solid #fff;
+}
+.campus-promo.is-playing .campus-play-button {display:none}
+
 .campus-promo-label {
   padding:7px 5px 2px;
   color:#b9f4ff;
@@ -135,6 +160,17 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
     aspect-ratio:2.1/1;
     border-radius:7px;
   }
+  .campus-play-button {
+    top:calc(50% - 9px);
+    width:25px;
+    height:25px;
+  }
+  .campus-play-button span {
+    margin-left:3px;
+    border-top-width:5px;
+    border-bottom-width:5px;
+    border-left-width:8px;
+  }
   .campus-promo-label {
     font-size:7px;
     line-height:1.2;
@@ -153,10 +189,11 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
  <img class="campus-promo-logo" src="assets/industryai-logo-transparent-web%20(1).png" alt="INDUSTRY AI – Industrial Intelligence & Automation">
 
  <section class="campus-promo" aria-label="INDUSTRY AI Unternehmensvideo">
-  <video controls muted playsinline preload="none" poster="images/industryai-campus-home.webp">
+  <video id="campusPromoVideo" controls muted playsinline preload="none" poster="images/industryai-campus-home.webp">
    <source src="assets/industryai-promo-web.mp4" type="video/mp4">
    Dein Browser unterstützt die Videowiedergabe nicht.
   </video>
+  <button class="campus-play-button" id="campusPlayButton" type="button" aria-label="Video abspielen"><span aria-hidden="true"></span></button>
   <div class="campus-promo-label">INDUSTRY AI · Digitale Zukunft gestalten</div>
  </section>
  <div id="stage">
@@ -307,6 +344,18 @@ function frame(t){
  });
 }
 requestAnimationFrame(frame);
+var promo=document.querySelector(".campus-promo");
+var promoVideo=document.getElementById("campusPromoVideo");
+var playButton=document.getElementById("campusPlayButton");
+if(promo&&promoVideo&&playButton){
+ playButton.addEventListener("click",function(){
+  var result=promoVideo.play();
+  if(result&&typeof result.catch==="function")result.catch(function(){});
+ });
+ promoVideo.addEventListener("play",function(){promo.classList.add("is-playing")});
+ promoVideo.addEventListener("pause",function(){promo.classList.remove("is-playing")});
+ promoVideo.addEventListener("ended",function(){promo.classList.remove("is-playing")});
+}
 var im=document.getElementById("img"),load=document.getElementById("load");
 function ready(){im.style.opacity=1;load.style.opacity=0;setTimeout(function(){load.style.display="none"},900)}
 if(im.complete)ready();else im.addEventListener("load",ready,{once:true});
