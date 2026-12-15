@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eef9fc"/><stop offset="1" stop-color="#c9e3eb"/></linearGradient><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="20" stdDeviation="16" flood-color="#17394d" flood-opacity=".22"/></filter></defs>
+<rect width="1200" height="760" fill="url(#bg)"/><circle cx="1020" cy="120" r="115" fill="#42d8ed" opacity=".17"/><circle cx="150" cy="640" r="150" fill="#42d8ed" opacity=".12"/>
+<g filter="url(#sh)"><rect x="250" y="130" width="700" height="500" rx="26" fill="#f9fdff"/><rect x="250" y="130" width="700" height="68" rx="26" fill="#183b55"/><circle cx="292" cy="164" r="8" fill="#42d8ed"/><circle cx="322" cy="164" r="8" fill="#7898aa"/><circle cx="352" cy="164" r="8" fill="#7898aa"/>
+<path d="M600 245l155 58v112c0 100-66 157-155 198-89-41-155-98-155-198V303z" fill="#10283c" stroke="#42d8ed" stroke-width="8"/>
+<rect x="545" y="370" width="110" height="92" rx="14" fill="#42d8ed"/><path d="M565 370v-35c0-48 70-48 70 0v35" fill="none" stroke="#42d8ed" stroke-width="16" stroke-linecap="round"/><circle cx="600" cy="411" r="10" fill="#10283c"/><path d="M600 420v19" stroke="#10283c" stroke-width="9" stroke-linecap="round"/>
+<g fill="#183b55"><rect x="330" y="250" width="100" height="14" rx="7"/><rect x="770" y="250" width="100" height="14" rx="7"/></g><g stroke="#42b9cf" stroke-width="7" stroke-linecap="round"><path d="M330 300h100m-100 28h75"/><path d="M770 300h100m-100 28h75"/></g></g>
+<text x="600" y="690" text-anchor="middle" fill="#183b55" font-family="Arial" font-size="27" font-weight="700">Schützen · Sichern · Aktualisieren</text></svg>
