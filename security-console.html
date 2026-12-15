@@ -1,60 +1,50 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071426">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426">
 <title>INDUSTRY AI | Security Console</title>
 <style>
-:root{color-scheme:dark;--bg:#071426;--panel:#0d2038;--panel2:#102944;--line:#203d5d;--text:#edf6ff;--muted:#9bb0c8;--cyan:#25c5e8;--blue:#2786d8}
+:root{color-scheme:dark;--bg:#071426;--line:#203d5d;--text:#edf6ff;--muted:#9bb0c8;--cyan:#25c5e8;--blue:#2786d8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#12365a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 .wrap{max-width:1120px;margin:auto;padding:38px 22px 60px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.13em;font-size:14px;color:#d9f7ff}.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#061629;font-weight:900;font-size:19px}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:38px 0 10px;letter-spacing:-.04em}.lead{color:var(--muted);max-width:690px;margin:0 0 28px}
-.search{display:flex;gap:10px;padding:14px;background:#0b1c31;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px #0003}.search input{min-width:0;flex:1;background:#071426;border:1px solid #294766;border-radius:10px;padding:14px 15px;color:white;font:inherit;outline:none}.search input:focus{border-color:var(--cyan)}button,.btn{border:0;border-radius:10px;padding:12px 16px;font:700 14px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:linear-gradient(100deg,var(--cyan),#4c9ef0);color:#061629}.secondary{background:#173451;color:#dff7ff;border:1px solid #315576}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}.card{background:linear-gradient(160deg,#102944,#0a1a2e);border:1px solid var(--line);border-radius:17px;padding:21px;min-height:290px;display:flex;flex-direction:column}.eyebrow{font-size:11px;letter-spacing:.13em;color:var(--cyan);font-weight:800}.card h2{font-size:22px;margin:8px 0}.card p{color:var(--muted);margin:0 0 16px}.checks{list-style:none;padding:0;margin:0 0 22px;color:#d5e4f2;font-size:14px}.checks li{padding:5px 0}.checks li:before{content:"✓";color:var(--cyan);font-weight:900;margin-right:9px}.card .btn{margin-top:auto;width:100%}.note{margin-top:22px;padding:15px 17px;border:1px solid #274663;border-radius:13px;color:var(--muted);background:#091a2c;font-size:13px}.note strong{color:#eaf8ff}.footer{margin-top:32px;color:#6f88a4;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.search{display:flex;gap:10px;padding:14px;background:#0b1c31;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px #0003}.search input{min-width:0;flex:1;background:#071426;border:1px solid #294766;border-radius:10px;padding:14px 15px;color:white;font:inherit;outline:none}.search input:focus{border-color:var(--cyan)}
+button,.btn{border:0;border-radius:10px;padding:12px 16px;font:700 14px/1.3 inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:linear-gradient(100deg,var(--cyan),#4c9ef0);color:#061629}.secondary{background:#173451;color:#dff7ff;border:1px solid #315576}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}.card{background:linear-gradient(160deg,#102944,#0a1a2e);border:1px solid var(--line);border-radius:17px;padding:21px;min-height:290px;display:flex;flex-direction:column}.eyebrow{font-size:11px;letter-spacing:.13em;color:var(--cyan);font-weight:800}.card h2{font-size:22px;margin:8px 0}.card p{color:var(--muted);margin:0 0 16px}.checks{list-style:none;padding:0;margin:0 0 22px;color:#d5e4f2;font-size:14px}.checks li{padding:5px 0}.checks li:before{content:"✓";color:var(--cyan);font-weight:900;margin-right:9px}.card .btn{margin-top:auto;width:100%}.note{margin-top:22px;padding:15px 17px;border:1px solid #274663;border-radius:13px;color:var(--muted);background:#091a2c;font-size:13px}.note strong{color:#eaf8ff}.footer{margin-top:32px;color:#6f88a4;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.card{min-height:0}.search{flex-direction:column}.search button{width:100%}.wrap{padding-top:25px}}
-</style>
-</head>
-<body>
-<main class="wrap">
-  <div class="brand"><span class="mark">I</span><span>INDUSTRY AI <span style="color:#6e8aa7;font-weight:500">/ SECURITY CONSOLE</span></span></div>
-  <h1>Website- &amp; Domainprüfung.<br><span style="color:var(--cyan)">Alles an einem Ort.</span></h1>
-  <p class="lead">Starte die drei externen Prüfwerkzeuge direkt von dieser Oberfläche. Die Ergebnisse werden in den jeweiligen Originaldiensten angezeigt.</p>
-  <section class="search" aria-label="Domain eingeben">
-    <input id="domain" type="text" inputmode="url" autocomplete="url" placeholder="Domain eingeben, z. B. beispiel.de" aria-label="Zu prüfende Domain">
-    <button class="primary" id="copy" type="button">Domain kopieren</button>
-  </section>
-  <section class="grid">
-    <article class="card">
-      <div class="eyebrow">01 / WEBSITE SCAN</div><h2>SiteDrop AI</h2>
-      <p>Prüfung der Website auf technische Sicherheitsauffälligkeiten.</p>
-      <ul class="checks"><li>HTTPS &amp; TLS</li><li>Sicherheitsheader und Cookies</li><li>API- und Inhaltsprüfung</li><li>Bibliotheken und exponierte Dateien</li></ul>
-      <a class="btn secondary" href="https://sitedrop.ai/security" target="_blank" rel="noopener noreferrer">SiteDrop öffnen ↗</a>
-    </article>
-    <article class="card">
-      <div class="eyebrow">02 / EMAIL &amp; DOMAIN</div><h2>MXToolbox</h2>
-      <p>Prüfung der E-Mail-Authentifizierung und Mailserver-Konfiguration.</p>
-      <ul class="checks"><li>SPF und DKIM</li><li>DMARC-Richtlinie</li><li>MX-Records</li><li>Blacklist- und DNS-Prüfungen</li></ul>
-      <a class="btn secondary" href="https://mxtoolbox.com/SuperTool.aspx" target="_blank" rel="noopener noreferrer">MXToolbox öffnen ↗</a>
-    </article>
-    <article class="card">
-      <div class="eyebrow">03 / DNS &amp; PROPAGATION</div><h2>DNSChecker</h2>
-      <p>DNS-Einträge und deren weltweite Auflösung kontrollieren.</p>
-      <ul class="checks"><li>A- und AAAA-Records</li><li>CAA-Records</li><li>MX- und TXT-Records</li><li>DNS-Propagation weltweit</li></ul>
-      <a class="btn secondary" href="https://dnschecker.org/" target="_blank" rel="noopener noreferrer">DNSChecker öffnen ↗</a>
-    </article>
-  </section>
-  <div class="note"><strong>Hinweis:</strong> Dies ist zunächst eine zentrale Startoberfläche, keine automatische Scanner-Integration. Die Domain wird hier eingegeben und kann kopiert werden; die eigentlichen Prüfungen und Ergebnisse bleiben auf den Originalseiten.</div>
-  <div class="footer"><span>INDUSTRY AI · Website Security &amp; Domain Protection</span><span>Interne Prüfoberfläche · Version 1.0</span></div>
+</style></head>
+<body><main class="wrap">
+<div class="brand"><span class="mark">I</span><span>INDUSTRY AI <span style="color:#6e8aa7;font-weight:500">/ SECURITY CONSOLE</span></span></div>
+<h1>Website- &amp; Domainprüfung.<br><span style="color:var(--cyan)">Alles an einem Ort.</span></h1>
+<p class="lead">Domain einmal eingeben und anschließend die passenden Prüfungen direkt bei den Originaldiensten starten.</p>
+<section class="search" aria-label="Domain eingeben">
+<input id="domain" type="text" inputmode="url" autocomplete="url" placeholder="Domain eingeben, z. B. beispiel.de" aria-label="Zu prüfende Domain">
+<button class="primary" id="prepare" type="button">Domain übernehmen</button>
+</section>
+<section class="grid">
+<article class="card"><div class="eyebrow">01 / WEBSITE SCAN</div><h2>SiteDrop AI</h2><p>Technische Sicherheitsprüfung der Website.</p><ul class="checks"><li>HTTPS &amp; TLS</li><li>Sicherheitsheader und Cookies</li><li>API- und Inhaltsprüfung</li><li>Bibliotheken und exponierte Dateien</li></ul><a class="btn secondary" id="sitedrop" href="https://sitedrop.ai/security" target="_blank" rel="noopener noreferrer">Website-Prüfung starten ↗</a></article>
+<article class="card"><div class="eyebrow">02 / EMAIL &amp; DOMAIN</div><h2>MXToolbox</h2><p>E-Mail-Authentifizierung und Mailserver-Konfiguration prüfen.</p><ul class="checks"><li>SPF und DKIM</li><li>DMARC-Richtlinie</li><li>MX-Records</li><li>Blacklist- und DNS-Prüfungen</li></ul><a class="btn secondary" id="mxtoolbox" href="https://mxtoolbox.com/SuperTool.aspx" target="_blank" rel="noopener noreferrer">E-Mail-DNS prüfen ↗</a></article>
+<article class="card"><div class="eyebrow">03 / DNS &amp; PROPAGATION</div><h2>DNSChecker</h2><p>DNS-Einträge und deren weltweite Auflösung kontrollieren.</p><ul class="checks"><li>A- und AAAA-Records</li><li>CAA-Records</li><li>MX- und TXT-Records</li><li>DNS-Propagation weltweit</li></ul><a class="btn secondary" id="dnschecker" href="https://dnschecker.org/" target="_blank" rel="noopener noreferrer">DNS-Prüfung starten ↗</a></article>
+</section>
+<div class="note"><strong>So funktioniert es:</strong> Domain eingeben und auf „Domain übernehmen“ klicken. Danach startet jeder Prüfbutton die jeweilige Originalseite mit der Domain vorausgefüllt, soweit der externe Dienst dies unterstützt. SiteDrop kann eine zusätzliche Bestätigung im eigenen Konto verlangen.</div>
+<div class="footer"><span>INDUSTRY AI · Website Security &amp; Domain Protection</span><span>Interne Prüfoberfläche · Version 1.1</span></div>
 </main>
 <script>
 const input=document.getElementById('domain');
-document.getElementById('copy').addEventListener('click',async()=>{
- const value=input.value.trim().replace(/^https?:\/\//i,'').replace(/\/$/,'');
- if(!value){input.focus();input.placeholder='Bitte zuerst eine Domain eingeben';return;}
- try{await navigator.clipboard.writeText(value);document.getElementById('copy').textContent='Kopiert ✓';}
- catch(e){input.select();document.execCommand('copy');document.getElementById('copy').textContent='Kopiert ✓';}
-});
-input.addEventListener('input',()=>{document.getElementById('copy').textContent='Domain kopieren';});
-</script>
-</body>
-</html>
+function cleanDomain(){return input.value.trim().replace(/^https?:\/\//i,'').replace(/\/$/,'').split('/')[0];}
+function prepare(){
+ const d=cleanDomain();
+ if(!d){input.focus();input.placeholder='Bitte zuerst eine Domain eingeben';return false;}
+ const encoded=encodeURIComponent(d);
+ document.getElementById('mxtoolbox').href='https://mxtoolbox.com/SuperTool.aspx?action='+encodeURIComponent('spf:'+d)+'&run=toolpage';
+ document.getElementById('dnschecker').href='https://dnschecker.org/all-dns-records.php?query='+encoded+'&rtype=ALL';
+ document.getElementById('sitedrop').href='https://sitedrop.ai/security';
+ try{navigator.clipboard.writeText(d);}catch(e){}
+ document.getElementById('prepare').textContent='Domain übernommen ✓';
+ return true;
+}
+document.getElementById('prepare').addEventListener('click',prepare);
+input.addEventListener('input',()=>{document.getElementById('prepare').textContent='Domain übernehmen';});
+for(const id of ['sitedrop','mxtoolbox','dnschecker']){
+ document.getElementById(id).addEventListener('click',e=>{if(!prepare()){e.preventDefault();}});
+}
+</script></body></html>
